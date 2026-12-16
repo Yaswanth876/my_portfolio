@@ -1,6 +1,7 @@
 export default function About() {
   return (
     <section
+      tabIndex={-1}
       aria-labelledby="about-title"
       id="about"
       className="section page-container"

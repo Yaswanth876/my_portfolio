@@ -8,6 +8,7 @@ export default function Projects() {
     filter === 'All' ? projects : projects.filter((p) => p.category === filter)
   return (
     <section
+      tabIndex={-1}
       aria-labelledby="projects-title"
       id="projects"
       className="section page-container"
@@ -64,6 +65,7 @@ export default function Projects() {
                   {source && (
                     <a
                       className="text-link"
+                      aria-label={'Source for ' + p.title}
                       href={p.github}
                       target="_blank"
                       rel="noreferrer"

@@ -33,3 +33,9 @@ Used the supplied production origin throughout, existing social profiles and the
 ## Phase 6 - Content
 
 Selected SecureIQ, April, TCE-Connect, AQRO and FeelTrack to cover the requested projects and three public repositories. Checked source links against the owner's GitHub listing and confirmed the TCE-Connect deployment. Notes App, InspireMe and QR Forge remain accessible from the repositories link. Counts reflect featured work and recorded events. Kept missing metrics, screenshots and credential destinations out of the UI. The internship certificate ID becomes a link when a verification URL is supplied. No specific hackathon stack was assumed. Renamed the PDF without editing it. EmailJS sends only the three validated fields and falls back to direct email when unconfigured.
+
+## Phase 7 - Accessibility
+
+Added keyboard focus indicators, section focus on navigation, Escape dismissal and focus return, expanded/current states and 44px controls. Active navigation uses viewport height and an end-of-page check so Contact remains reachable on tall screens. The reveal hook owns the only IntersectionObserver.
+
+Chrome checks at 320, 390, 768, 1024 and 1440px found two headline lines, minimum 12px text and no undersized visible controls. Checked Escape, focused section, current item, filtering, validation, honeypot and simulated EmailJS success. A test request using dummy configuration returned 400 before the fetch mock was corrected. No real delivery was verified. Lint and production build ran for each phase. Node 26 emits a module.register deprecation from the build tooling.

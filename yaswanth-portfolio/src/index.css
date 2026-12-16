@@ -42,10 +42,7 @@ h3,
 p {
   margin-top: 0;
 }
-button,
-a {
-  font: inherit;
-}
+
 ::selection {
   background: var(--tint);
 }
@@ -92,7 +89,6 @@ a {
 .nav-shell {
   background: var(--bg);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
-  backdrop-filter: blur(16px);
 }
 .nav-link {
   color: var(--muted);
@@ -151,7 +147,7 @@ a {
 .hero-grid {
   min-height: calc(100vh - 5rem);
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: center;
   gap: 3rem;
 }

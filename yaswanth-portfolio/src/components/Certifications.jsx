@@ -3,6 +3,7 @@ import { certifications } from '../data/background'
 export default function Certifications() {
   return (
     <section
+      tabIndex={-1}
       aria-labelledby="certifications-title"
       id="certifications"
       className="section page-container"

@@ -1,6 +1,5 @@
 import { Github, Linkedin, ArrowUp } from 'lucide-react'
 export default function Footer() {
-  const top = () => document.getElementById('home')?.scrollIntoView()
   return (
     <footer className="border-t border-[var(--line)]">
       <div className="page-container flex flex-col gap-5 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
@@ -25,9 +24,9 @@ export default function Footer() {
           >
             <Linkedin size={16} />
           </a>
-          <button className="text-link" onClick={top}>
+          <a className="text-link" href="#home">
             Back to top <ArrowUp size={14} />
-          </button>
+          </a>
         </div>
       </div>
     </footer>

@@ -2,6 +2,7 @@ import { experience } from '../data/background'
 export default function Experience() {
   return (
     <section
+      tabIndex={-1}
       aria-labelledby="experience-title"
       id="experience"
       className="section page-container"

@@ -17,6 +17,7 @@ const groups = [
 export default function Skills() {
   return (
     <section
+      tabIndex={-1}
       aria-labelledby="skills-title"
       id="skills"
       className="section page-container"

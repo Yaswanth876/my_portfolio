@@ -1,8 +1,51 @@
-:where(a, button, input, textarea):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 0.3rem;
+a,
+button,
+input,
+textarea {
+  min-height: 44px;
+  min-width: 44px;
 }
+a:focus-visible,
+button:focus-visible,
+.contact-panel input:focus-visible,
+.contact-panel textarea:focus-visible {
+  outline: 3px solid var(--accent-deep);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+section:focus {
+  outline: none;
+}
+section:focus-visible :is(h1, h2) {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+.nav-shell a,
+footer a {
+  align-content: center;
+  justify-items: center;
+}
+#mobile-nav {
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  padding-inline: 6px;
+}
+#mobile-nav [aria-current] {
+  color: var(--accent-deep);
+  font-weight: 700;
+  text-decoration: underline;
+}
+@media (max-width: 380px) {
+  .nav-shell small {
+    display: none;
+  }
+}
+.contact-panel input,
+.contact-panel textarea {
+  border-color: var(--muted);
+}
+
 button {
   border: 0;
   background: transparent;
@@ -137,7 +180,6 @@ button {
   transform: translateY(-1px);
 }
 .project-card {
-  overflow: hidden;
   box-shadow: 0 0 0 transparent;
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Github, Linkedin, Menu, X, Code2, MessageCircle } from 'lucide-react'
 const links = [
   'About',
@@ -12,26 +12,58 @@ const toId = (label) => label.toLowerCase()
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
+  const toggle = useRef(null)
   useEffect(() => {
     const sections = [...document.querySelectorAll('main section')]
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach(
-          (entry) => entry.isIntersecting && setActive(entry.target.id),
-        ),
-      { rootMargin: '-35% 0px -55% 0px' },
-    )
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
+    function update() {
+      const atEnd =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 1
+      const current = atEnd
+        ? sections.at(-1)
+        : sections.findLast(
+            (section) =>
+              section.getBoundingClientRect().top <=
+              Math.max(90, window.innerHeight * 0.35),
+          )
+      setActive(current?.id ?? 'home')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [])
-  const go = (id) => {
-    document.getElementById(id)?.scrollIntoView()
+  useEffect(() => {
+    if (!open) return
+    function onKey(event) {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        toggle.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+  function go(id) {
     setOpen(false)
+    const section = document.getElementById(id)
+    section.focus({ preventScroll: true })
+    section.scrollIntoView()
   }
+  const current = (id) => (active === id ? 'location' : undefined)
   return (
-    <header className="nav-shell fixed inset-x-0 top-0 z-50">
+    <header
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      className="nav-shell fixed inset-x-0 top-0 z-50"
+    >
       <div className="page-container flex h-20 items-center justify-between">
         <button
+          aria-current={current('home')}
           onClick={() => go('home')}
           className="text-left font-semibold tracking-[-.05em] text-[var(--ink)]"
         >
@@ -40,10 +72,11 @@ export default function Navbar() {
             PORTFOLIO
           </small>
         </button>
-        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-3 lg:flex">
           {links.map((link) => (
             <button
               key={link}
+              aria-current={current(toId(link))}
               onClick={() => go(toId(link))}
               className={`nav-link ${active === toId(link) ? 'active' : ''}`}
             >
@@ -51,7 +84,7 @@ export default function Navbar() {
             </button>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1">
           <a
             aria-label="GitHub"
             className="hidden text-[var(--muted)] hover:text-[var(--accent)] sm:block"
@@ -89,6 +122,9 @@ export default function Navbar() {
             <MessageCircle size={17} />
           </a>
           <button
+            ref={toggle}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
             aria-label="Toggle navigation"
             onClick={() => setOpen(!open)}
             className="lg:hidden text-[var(--ink)]"
@@ -97,22 +133,23 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      {open && (
-        <nav
-          aria-label="Main"
-          className="page-container border-t border-[var(--line)] py-4 lg:hidden"
-        >
-          {links.map((link) => (
-            <button
-              key={link}
-              onClick={() => go(toId(link))}
-              className="block w-full py-2 text-left text-sm text-[var(--muted)]"
-            >
-              {link}
-            </button>
-          ))}
-        </nav>
-      )}
+      <nav
+        hidden={!open}
+        id="mobile-nav"
+        aria-label="Main"
+        className="page-container border-t border-[var(--line)] py-4 lg:hidden"
+      >
+        {links.map((link) => (
+          <button
+            key={link}
+            aria-current={current(toId(link))}
+            onClick={() => go(toId(link))}
+            className="block w-full py-2 text-left text-sm text-[var(--muted)]"
+          >
+            {link}
+          </button>
+        ))}
+      </nav>
     </header>
   )
 }

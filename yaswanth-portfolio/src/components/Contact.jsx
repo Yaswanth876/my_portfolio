@@ -54,6 +54,7 @@ export default function Contact() {
   }
   return (
     <section
+      tabIndex={-1}
       aria-labelledby="contact-title"
       id="contact"
       className="section page-container"

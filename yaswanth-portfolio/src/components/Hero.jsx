@@ -20,9 +20,13 @@ Alternative headlines
 3. I turn predictions into readable alerts.
 */
 export default function Hero() {
-  const go = (id) => document.getElementById(id)?.scrollIntoView()
   return (
-    <section aria-labelledby="home-title" id="home" className="page-container">
+    <section
+      tabIndex={-1}
+      aria-labelledby="home-title"
+      id="home"
+      className="page-container"
+    >
       <div className="hero-grid">
         <div>
           <div className="section-label flex items-center gap-2">
@@ -39,9 +43,9 @@ export default function Hero() {
             desktop app launches AI agents from a command bar.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button className="btn-primary" onClick={() => go('projects')}>
+            <a className="btn-primary" href="#projects">
               Explore selected work <ArrowDownRight size={16} />
-            </button>
+            </a>
             <a
               className="btn-secondary"
               href="/Yaswanth_Resume.pdf"
