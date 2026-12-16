@@ -1,38 +1,38 @@
-import { useEffect, useState } from "react";
-import { Github, Linkedin, Menu, X, Code2, MessageCircle } from "lucide-react";
+import { useEffect, useState } from 'react'
+import { Github, Linkedin, Menu, X, Code2, MessageCircle } from 'lucide-react'
 const links = [
-  "About",
-  "Skills",
-  "Projects",
-  "Experience",
-  "Certifications",
-  "Contact",
-];
-const toId = (label) => label.toLowerCase();
+  'About',
+  'Skills',
+  'Projects',
+  'Experience',
+  'Certifications',
+  'Contact',
+]
+const toId = (label) => label.toLowerCase()
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('home')
   useEffect(() => {
-    const sections = [...document.querySelectorAll("main section")];
+    const sections = [...document.querySelectorAll('main section')]
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(
           (entry) => entry.isIntersecting && setActive(entry.target.id),
         ),
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
+      { rootMargin: '-35% 0px -55% 0px' },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
   const go = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setOpen(false);
-  };
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    setOpen(false)
+  }
   return (
     <header className="nav-shell fixed inset-x-0 top-0 z-50">
       <div className="page-container flex h-20 items-center justify-between">
         <button
-          onClick={() => go("home")}
+          onClick={() => go('home')}
           className="text-left font-semibold tracking-[-.05em] text-[var(--ink)]"
         >
           Yaswanth<span className="text-[var(--accent)]">.v</span>
@@ -45,7 +45,7 @@ export default function Navbar() {
             <button
               key={link}
               onClick={() => go(toId(link))}
-              className={`nav-link ${active === toId(link) ? "active" : ""}`}
+              className={`nav-link ${active === toId(link) ? 'active' : ''}`}
             >
               {link}
             </button>
@@ -111,5 +111,5 @@ export default function Navbar() {
         </nav>
       )}
     </header>
-  );
+  )
 }

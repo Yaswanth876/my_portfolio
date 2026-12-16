@@ -14,4 +14,8 @@ WCAG relative luminance ratios for text on background, surface and tint respecti
 - accent: 5.66:1, 5.98:1, 5.24:1
 - accent-deep: 8.05:1, 8.51:1, 7.46:1
 
-Minimum 0.75rem. Inter 400?700 and JetBrains Mono 400/500 use swap and preconnect.
+Minimum 0.75rem. Inter 400 to 700 and JetBrains Mono 400/500 use swap and preconnect.
+
+## Phase 3 - Cleanup
+
+Removed obsolete routes, UI helpers, cursor, progress bar and unused imports. Grep confirmed no remaining consumers of removed packages. The empty parent lockfile was already absent when staged. Regenerated the nested app lockfile. Fragment navigation needs no Vercel rewrite. JSX components follow uppercase naming, with no motion-specific lint exemptions. Used cached Prettier without adding dependencies.
