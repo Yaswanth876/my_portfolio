@@ -151,13 +151,13 @@ a {
 .hero-grid {
   min-height: calc(100vh - 5rem);
   display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
+  grid-template-columns: 1.5fr 1fr;
   align-items: center;
   gap: 3rem;
 }
 .hero-title {
   max-width: 760px;
-  font-size: clamp(3rem, 7vw, 6.6rem);
+  font-size: clamp(2rem, 5.4vw, 5rem);
   font-weight: 700;
   letter-spacing: -0.055em;
   line-height: 1.06;
@@ -180,12 +180,12 @@ a {
 }
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
 .stat {
-  padding: 1.15rem;
+  padding: 0.85rem;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -291,7 +291,7 @@ a {
 }
 .project-card:first-child {
   grid-column: span 2;
-  min-height: 310px;
+  min-height: auto;
 }
 .project-card h3 {
   font-size: clamp(1.2rem, 2vw, 1.55rem);
@@ -421,7 +421,6 @@ a {
   }
 }
 @media (max-width: 480px) {
-  .stat-grid,
   .skill-grid,
   .cert-grid {
     grid-template-columns: 1fr;
@@ -450,4 +449,22 @@ h3 {
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.025em;
+}
+
+@media (max-width: 760px) {
+  .hero-title {
+    font-size: clamp(2rem, 10vw, 4.5rem);
+  }
+}
+.project-card p {
+  max-width: 68ch;
+}
+.project-footer {
+  padding-top: 0.4rem;
+}
+.contact-panel > * {
+  min-width: 0;
+}
+.contact-panel a {
+  overflow-wrap: anywhere;
 }

@@ -29,3 +29,7 @@ Removed Framer Motion in favor of a single reveal observer and CSS. Navigation f
 ## Phase 5 - Search and sharing
 
 Used the supplied production origin throughout, existing social profiles and the requested role labels. The requested alumniOf field names the school, with current student status in the copy. Browser chrome metadata is independent of the removed color switch. Added a typographic social placeholder and manifest icons. Verified one h1 and labelled sections.
+
+## Phase 6 - Content
+
+Selected SecureIQ, April, TCE-Connect, AQRO and FeelTrack to cover the requested projects and three public repositories. Checked source links against the owner's GitHub listing and confirmed the TCE-Connect deployment. Notes App, InspireMe and QR Forge remain accessible from the repositories link. Counts reflect featured work and recorded events. Kept missing metrics, screenshots and credential destinations out of the UI. The internship certificate ID becomes a link when a verification URL is supplied. No specific hackathon stack was assumed. Renamed the PDF without editing it. EmailJS sends only the three validated fields and falls back to direct email when unconfigured.

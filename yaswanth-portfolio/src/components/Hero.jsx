@@ -1,3 +1,5 @@
+import { projects } from '../data/projects'
+import { certifications, experience } from '../data/background'
 import {
   ArrowDownRight,
   Github,
@@ -5,6 +7,18 @@ import {
   Code2,
   MessageCircle,
 } from 'lucide-react'
+const stats = [
+  [projects.length, 'featured projects'],
+  [certifications.length, 'certifications'],
+  [experience.filter((e) => e.kind === 'hackathon').length, 'hackathons'],
+  [experience.filter((e) => e.kind === 'internship').length, 'internship'],
+]
+/*
+Alternative headlines
+1. I build tools that explain AI alerts.
+2. I bring AI agents to the desktop.
+3. I turn predictions into readable alerts.
+*/
 export default function Hero() {
   const go = (id) => document.getElementById(id)?.scrollIntoView()
   return (
@@ -16,12 +30,13 @@ export default function Hero() {
             Available for opportunities
           </div>
           <h1 id="home-title" className="hero-title">
-            Building useful software with <span>intelligence</span> at its core.
+            I build tools for
+            <br />
+            <span>AI decisions.</span>
           </h1>
           <p className="section-copy text-base">
-            I’m Yaswanth, a Computer Science student specialising in AI &amp;
-            ML. I turn curious ideas into practical, thoughtful software
-            experiences.
+            I&rsquo;m Yaswanth V. My capstone explains intrusion alerts, and my
+            desktop app launches AI agents from a command bar.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button className="btn-primary" onClick={() => go('projects')}>
@@ -29,10 +44,10 @@ export default function Hero() {
             </button>
             <a
               className="btn-secondary"
-              href="/Yaswanth Resume.pdf"
+              href="/Yaswanth_Resume.pdf"
               download="Yaswanth_Resume.pdf"
             >
-              Download résumé
+              Download resume
             </a>
           </div>
           <div className="mt-8 flex flex-wrap gap-5">
@@ -71,28 +86,19 @@ export default function Hero() {
           </div>
         </div>
         <aside className="hero-rail">
-          <strong className="mono text-xs">01 / INTRODUCTION</strong>
+          <strong className="mono text-xs">01 / AT A GLANCE</strong>
           <p>
-            Interested in the intersection of reliable engineering,
-            human-centred problem solving, and AI-powered systems.
+            B.E. Computer Science and Engineering (AI &amp; ML)
+            <br />
+            Thiagarajar College of Engineering
           </p>
           <div className="stat-grid mt-7">
-            <div className="stat">
-              <b>09+</b>
-              <span>projects</span>
-            </div>
-            <div className="stat">
-              <b>04</b>
-              <span>certifications</span>
-            </div>
-            <div className="stat">
-              <b>03</b>
-              <span>hackathons</span>
-            </div>
-            <div className="stat">
-              <b>01</b>
-              <span>internship</span>
-            </div>
+            {stats.map(([value, label]) => (
+              <div className="stat" key={label}>
+                <b>{value}</b>
+                <span>{label}</span>
+              </div>
+            ))}
           </div>
         </aside>
       </div>

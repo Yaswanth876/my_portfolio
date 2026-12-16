@@ -210,29 +210,9 @@ button {
 .contact-email {
   align-self: flex-start;
 }
-.copy-hint {
-  opacity: 0;
-  color: var(--accent-deep);
-  font:
-    500 0.75rem/1 'JetBrains Mono',
-    monospace;
-  transition: opacity 0.2s ease;
-}
-.contact-email:hover .copy-hint,
-.contact-email:focus-visible .copy-hint {
-  opacity: 1;
-}
 .form-status {
-  margin: 0;
+  min-height: 1.5rem;
   font-size: 0.875rem;
-  animation: status-in 0.25s ease-out;
-}
-.form-status.success {
-  color: var(--accent-deep);
-}
-.form-status.error {
-  color: var(--ink);
-  font-weight: 600;
 }
 .btn-primary:disabled {
   background: var(--accent-deep);
@@ -243,16 +223,6 @@ button {
 @keyframes status-pulse {
   50% {
     box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
-  }
-}
-@keyframes status-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 @media (prefers-reduced-motion: reduce) {

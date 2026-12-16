@@ -6,7 +6,7 @@ export default function Footer() {
       <div className="page-container flex flex-col gap-5 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
         <div>
           <b className="text-[var(--ink)]">Yaswanth V.</b>
-          <span className="ml-3">Building with curiosity and care.</span>
+          <span className="ml-3">AI and web development</span>
         </div>
         <div className="flex items-center gap-4">
           <a

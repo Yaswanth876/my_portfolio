@@ -16,3 +16,7 @@ From the yaswanth-portfolio directory, use Node.js 22.12+ and npm. Run npm ci, t
 ## Deployment
 
 In Vercel, set the root directory to yaswanth-portfolio, choose Vite, build with npm run build and publish dist. Sections use in-page navigation. The production domain is https://yaswanthv.vercel.app.
+
+## Contact setup
+
+Copy .env.example to .env.local and fill in the three public EmailJS settings described in TODO.md. Restart Vite. Without configuration visitors can use the email link.

@@ -7,16 +7,12 @@ import {
   Wrench,
 } from 'lucide-react'
 const groups = [
-  ['Languages', ['Python', 'C', 'Java', 'JavaScript'], Code2],
-  ['Frontend', ['HTML', 'CSS', 'React.js'], MonitorCog],
-  ['Backend', ['Node.js', 'Express.js', 'Flask'], Server],
-  ['Databases', ['MySQL', 'MongoDB', 'Firebase'], Database],
-  ['AI / ML', ['NumPy', 'Pandas', 'Matplotlib', 'Scikit-learn'], BrainCircuit],
-  [
-    'Tools & Platforms',
-    ['Git', 'GitHub', 'VS Code', 'Jupyter Notebook'],
-    Wrench,
-  ],
+  ['Build web interfaces', ['HTML', 'CSS', 'JavaScript', 'React'], Code2],
+  ['Create desktop tools', ['Python', 'PySide6'], MonitorCog],
+  ['Serve APIs', ['Node.js', 'Express', 'Flask'], Server],
+  ['Store application data', ['MySQL', 'MongoDB', 'Firebase'], Database],
+  ['Analyze and model data', ['NumPy', 'Pandas', 'Scikit-learn'], BrainCircuit],
+  ['Review and share code', ['Git', 'GitHub'], Wrench],
 ]
 export default function Skills() {
   return (
@@ -28,12 +24,8 @@ export default function Skills() {
       <div className="mb-10">
         <p className="section-label">03 / Capabilities</p>
         <h2 id="skills-title" className="section-title">
-          A focused technical toolkit.
+          How I use my tools
         </h2>
-        <p className="section-copy">
-          The languages and tools I use to move from an idea to a reliable
-          product.
-        </p>
       </div>
       <div className="skill-grid">
         {groups.map(([title, items, Icon]) => (

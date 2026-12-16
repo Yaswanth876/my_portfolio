@@ -1,30 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-const certifications = [
-  [
-    'Developing AI Applications with Python and Flask',
-    'IBM · Coursera',
-    '2024',
-    'https://coursera.org',
-  ],
-  [
-    'Machine Learning Introduction for Everyone',
-    'IBM · Coursera',
-    '2024',
-    'https://coursera.org',
-  ],
-  [
-    'Generative AI for Everyone',
-    'DeepLearning.AI · Coursera',
-    '2024',
-    'https://coursera.org',
-  ],
-  [
-    'Python for Data Science',
-    'NPTEL · Swayam',
-    '2024',
-    'https://swayam.gov.in',
-  ],
-]
+import { certifications } from '../data/background'
 export default function Certifications() {
   return (
     <section
@@ -35,7 +10,7 @@ export default function Certifications() {
       <div className="mb-10">
         <p className="section-label">06 / Credentials</p>
         <h2 id="certifications-title" className="section-title">
-          Continually sharpening the craft.
+          Certifications
         </h2>
       </div>
       <div className="cert-grid">
@@ -46,14 +21,16 @@ export default function Certifications() {
               {title}
             </h3>
             <p className="mt-3 text-sm text-[var(--muted)]">{issuer}</p>
-            <a
-              href={link}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link mt-5"
-            >
-              Certificate <ArrowUpRight size={14} />
-            </a>
+            {link.startsWith('https://') && (
+              <a
+                href={link}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link mt-5"
+              >
+                Certificate <ArrowUpRight size={14} />
+              </a>
+            )}
           </article>
         ))}
       </div>

@@ -1,38 +1,56 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 
 import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react'
 
-const SERVICE_ID = 'YOUR_SERVICE_ID',
-  TEMPLATE_ID = 'YOUR_TEMPLATE_ID',
-  PUBLIC_KEY = 'YOUR_PUBLIC_KEY'
-
+const {
+  VITE_EMAILJS_SERVICE_ID: service,
+  VITE_EMAILJS_TEMPLATE_ID: template,
+  VITE_EMAILJS_PUBLIC_KEY: publicKey,
+} = import.meta.env
+const messages = {
+  sending: 'Sending...',
+  sent: 'Thanks, your message was sent.',
+  error: 'Unable to send. Please email me directly.',
+  invalid: 'Enter your name, a valid email and a message.',
+  unavailable: 'The form is unavailable. Please email me directly.',
+}
 export default function Contact() {
-  const ref = useRef()
   const [status, setStatus] = useState('')
-  const [copied, setCopied] = useState(false)
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('vsyaswanth008@gmail.com')
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    } catch {
-      setCopied(false)
+  async function submit(event) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    if (status === 'sending' || data.get('website')) return
+    if (
+      !form.reportValidity() ||
+      !data.get('name').trim() ||
+      !data.get('message').trim()
+    ) {
+      setStatus('invalid')
+      return
     }
-  }
-  const submit = (e) => {
-    e.preventDefault()
+    if (!service || !template || !publicKey) {
+      setStatus('unavailable')
+      return
+    }
     setStatus('sending')
-    import('@emailjs/browser')
-      .then(({ default: emailjs }) =>
-        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, ref.current, {
-          publicKey: PUBLIC_KEY,
-        }),
+    try {
+      const { default: emailjs } = await import('@emailjs/browser')
+      await emailjs.send(
+        service,
+        template,
+        {
+          name: data.get('name').trim(),
+          email: data.get('email').trim(),
+          message: data.get('message').trim(),
+        },
+        { publicKey },
       )
-      .then(() => {
-        setStatus('sent')
-        ref.current.reset()
-      })
-      .catch(() => setStatus('error'))
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
+    }
   }
   return (
     <section
@@ -44,21 +62,18 @@ export default function Contact() {
         <div>
           <p className="section-label">07 / Contact</p>
           <h2 id="contact-title" className="section-title">
-            Let’s build something thoughtful.
+            Get in touch
           </h2>
           <p className="section-copy">
-            I’m open to internships, full-time roles, freelance projects, and
-            conversations around interesting software problems.
+            I am open to internships, full-time roles and freelance projects.
           </p>
           <div className="mt-8 flex flex-col gap-3">
             <a
-              onClick={copyEmail}
               className="text-link contact-email"
               href="mailto:vsyaswanth008@gmail.com"
             >
               <Mail size={15} />
-              {copied ? 'Email copied' : 'vsyaswanth008@gmail.com'}{' '}
-              <span className="copy-hint">{copied ? '✓' : 'Copy'}</span>
+              vsyaswanth008@gmail.com
             </a>
             <a
               className="text-link"
@@ -76,11 +91,15 @@ export default function Contact() {
               rel="noreferrer"
             >
               <Github size={15} />
-              github.com/yaswanthv876 <ArrowUpRight size={14} />
+              github.com/yaswanth876 <ArrowUpRight size={14} />
             </a>
           </div>
         </div>
-        <form ref={ref} onSubmit={submit} className="flex flex-col gap-5">
+        <form noValidate onSubmit={submit} className="flex flex-col gap-5">
+          <label hidden>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
           <label className="mono text-xs text-[var(--muted)]">
             NAME
             <input name="name" required placeholder="Your name" />
@@ -108,19 +127,12 @@ export default function Contact() {
             type="submit"
             disabled={status === 'sending'}
           >
-            {status === 'sending' ? 'Sending…' : 'Send message'}{' '}
+            {status === 'sending' ? 'Sending...' : 'Send message'}{' '}
             <Send size={15} />
           </button>
-          {status === 'sent' && (
-            <p className="form-status success">
-              Thanks — your message has been sent.
-            </p>
-          )}
-          {status === 'error' && (
-            <p className="form-status error">
-              Something went wrong. Please email me directly.
-            </p>
-          )}
+          <p className="form-status" role="status" aria-live="polite">
+            {messages[status]}
+          </p>
         </form>
       </div>
     </section>

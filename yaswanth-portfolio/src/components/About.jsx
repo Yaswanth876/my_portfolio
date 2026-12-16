@@ -19,19 +19,14 @@ export default function About() {
         <div>
           <p className="section-label">02 / About</p>
           <h2 id="about-title" className="section-title">
-            Curious by nature.
-            <br />
-            Practical by design.
+            About me
           </h2>
           <p className="section-copy">
-            I’m a Computer Science Engineering student specialising in
-            Artificial Intelligence and Machine Learning at Thiagarajar College
-            of Engineering. I enjoy building intelligent systems and full-stack
-            applications that solve real-world problems.
-          </p>
-          <p className="section-copy mt-4">
-            My work combines Python, React, Node.js, data and machine learning
-            tools — always with an eye on creating clear, scalable software.
+            I study computer science at Thiagarajar College of Engineering,
+            where I specialize in AI and machine learning. I build Python tools
+            and React applications, from an AI agent launcher to a campus event
+            platform. I want to work on software that helps people understand
+            and use model predictions.
           </p>
           <div className="info-list">
             <div>
@@ -40,10 +35,7 @@ export default function About() {
             </div>
             <div>
               <span className="mono text-xs">FOCUS</span>
-              <b>
-                AI-powered applications · full-stack development · data-driven
-                solutions
-              </b>
+              <b>Explainable AI and web applications</b>
             </div>
             <div>
               <span className="mono text-xs">DIRECTION</span>
