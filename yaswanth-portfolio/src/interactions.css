@@ -1,15 +1,381 @@
 /* Purposeful feedback for interactive elements. */
-.scroll-progress-bar{position:fixed;z-index:70;inset:0 auto auto 0;width:100%;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,var(--accent),#22c55e);box-shadow:0 1px 12px color-mix(in srgb,var(--accent) 55%,transparent)}
-.cursor-dot,.cursor-ring{position:fixed;z-index:80;top:0;left:0;pointer-events:none;opacity:0;transform:translate(-100px,-100px);transition:opacity .2s ease,margin .2s ease,width .2s ease,height .2s ease,border-color .2s ease}.cursor-dot{width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--accent)}.cursor-ring{width:30px;height:30px;margin:-15px;border:1px solid color-mix(in srgb,var(--accent) 75%,transparent);border-radius:50%}.cursor-dot.cursor-hover{margin:-2px;width:4px;height:4px}.cursor-ring.cursor-hover{width:40px;height:40px;margin:-20px;border-color:var(--accent)}
-@media(pointer:fine){body{cursor:none}body:hover .cursor-dot,body:hover .cursor-ring{opacity:1}a,button,input,textarea{cursor:none}}
-:where(a,button,input,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:.3rem}button{border:0;background:transparent;cursor:pointer}
-.btn-primary,.btn-secondary{position:relative;overflow:hidden;isolation:isolate;transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}.btn-primary:before,.btn-secondary:before{content:"";position:absolute;z-index:-1;inset:0;background:color-mix(in srgb,#fff 18%,transparent);transform:translateX(-105%);transition:transform .35s ease}.btn-primary:hover:before,.btn-secondary:hover:before{transform:translateX(0)}.btn-primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 30%,transparent)}.btn-secondary:hover{border-color:var(--accent);box-shadow:0 8px 22px color-mix(in srgb,var(--ink) 8%,transparent)}.btn-primary:active,.btn-secondary:active{transform:translateY(0) scale(.97)}
-.nav-link{position:relative}.nav-link:before{content:"";position:absolute;inset:auto 0 -7px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .25s ease}.nav-link:hover:before{transform:scaleX(1);transform-origin:left}.nav-shell a{transition:color .2s ease,transform .2s ease}.nav-shell a:hover{transform:translateY(-2px)}
-.eyebrow-dot{animation:status-pulse 2s ease-in-out infinite}.stat{transition:background .2s ease,transform .2s ease}.stat:hover{background:color-mix(in srgb,var(--accent) 8%,var(--surface));transform:translateY(-3px)}.stat b{transition:color .2s ease}.stat:hover b{color:var(--accent-deep)}
-.portrait{transition:filter .45s ease,transform .45s cubic-bezier(.22,1,.36,1)}.about-grid .surface{overflow:hidden;transition:box-shadow .3s ease,border-color .3s ease}.about-grid .surface:hover{border-color:var(--accent);box-shadow:0 16px 32px color-mix(in srgb,var(--ink) 12%,transparent)}.about-grid .surface:hover .portrait{filter:grayscale(0);transform:scale(1.035)}.info-list div{transition:padding .2s ease,background .2s ease}.info-list div:hover{padding-left:.65rem;background:color-mix(in srgb,var(--accent) 5%,transparent)}
-.skill-card{transition:background .25s ease,transform .25s ease,box-shadow .25s ease}.skill-card:hover{transform:translateY(-4px);box-shadow:0 14px 22px color-mix(in srgb,var(--ink) 8%,transparent)}.skill-card svg{transition:transform .25s ease}.skill-card:hover svg{transform:rotate(-8deg) scale(1.12)}.chip{transition:color .2s ease,transform .2s ease}.chip:hover{color:var(--ink);transform:translateY(-1px)}
-.filter-button{position:relative;transition:color .2s ease,transform .2s ease}.filter-button:hover{color:var(--ink);transform:translateY(-1px)}.project-card{overflow:hidden;box-shadow:0 0 0 transparent}.project-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 30%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 70%);transform:translateX(-110%);transition:transform .55s ease}.project-card:hover:after{transform:translateX(110%)}.project-card:hover{box-shadow:0 16px 30px color-mix(in srgb,var(--ink) 10%,transparent)}.text-link{transition:color .2s ease,transform .2s ease}.text-link:hover{transform:translateX(3px)}.text-link svg{transition:transform .2s ease}.text-link:hover svg:last-child{transform:translate(2px,-2px)}
-.timeline-item{transition:transform .25s ease}.timeline-item:hover{transform:translateX(7px)}.timeline-item:before{transition:transform .2s ease,box-shadow .2s ease}.timeline-item:hover:before{transform:scale(1.3);box-shadow:0 0 0 5px var(--bg),0 0 0 8px color-mix(in srgb,var(--accent) 20%,transparent)}.cert-card{transition:transform .25s ease,background .25s ease,box-shadow .25s ease}.cert-card:hover{transform:translateY(-5px);background:color-mix(in srgb,var(--accent) 5%,var(--surface));box-shadow:0 14px 24px color-mix(in srgb,var(--ink) 8%,transparent)}
-.contact-panel{transition:border-color .3s ease,box-shadow .3s ease}.contact-panel:focus-within{border-color:var(--accent);box-shadow:0 12px 36px color-mix(in srgb,var(--accent) 11%,transparent)}.contact-panel input,.contact-panel textarea{transition:border-color .2s ease,padding .2s ease,background .2s ease}.contact-panel input:focus,.contact-panel textarea:focus{padding-left:.45rem;background:color-mix(in srgb,var(--accent) 5%,transparent)}.contact-email{align-self:flex-start}.copy-hint{opacity:0;color:var(--accent-deep);font:500 .62rem/1 "JetBrains Mono",monospace;transition:opacity .2s ease}.contact-email:hover .copy-hint,.contact-email:focus-visible .copy-hint{opacity:1}.form-status{margin:0;font-size:.875rem;animation:status-in .25s ease-out}.form-status.success{color:#10b981}.form-status.error{color:#ef4444}.btn-primary:disabled{opacity:.7;cursor:wait;transform:none;box-shadow:none}
-@keyframes status-pulse{50%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}@keyframes status-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
-@media(pointer:coarse){.cursor-dot,.cursor-ring{display:none}}@media(prefers-reduced-motion:reduce){body,a,button,input,textarea{cursor:auto}.cursor-dot,.cursor-ring{display:none}.eyebrow-dot{animation:none}.btn-primary:before,.btn-secondary:before,.project-card:after{display:none}}
+.scroll-progress-bar {
+  position: fixed;
+  z-index: 70;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), #22c55e);
+  box-shadow: 0 1px 12px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  z-index: 80;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-100px, -100px);
+  transition:
+    opacity 0.2s ease,
+    margin 0.2s ease,
+    width 0.2s ease,
+    height 0.2s ease,
+    border-color 0.2s ease;
+}
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  border: 1px solid color-mix(in srgb, var(--accent) 75%, transparent);
+  border-radius: 50%;
+}
+.cursor-dot.cursor-hover {
+  margin: -2px;
+  width: 4px;
+  height: 4px;
+}
+.cursor-ring.cursor-hover {
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  border-color: var(--accent);
+}
+@media (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  body:hover .cursor-dot,
+  body:hover .cursor-ring {
+    opacity: 1;
+  }
+  a,
+  button,
+  input,
+  textarea {
+    cursor: none;
+  }
+}
+:where(a, button, input, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 0.3rem;
+}
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.btn-primary,
+.btn-secondary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.btn-primary:before,
+.btn-secondary:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: transparent;
+  transform: translateX(-105%);
+  transition: transform 0.35s ease;
+}
+.btn-primary:hover:before,
+.btn-secondary:hover:before {
+  transform: translateX(0);
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.btn-secondary:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(0) scale(0.97);
+}
+.nav-link {
+  position: relative;
+}
+.nav-link:before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+.nav-link:hover:before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-shell a {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.nav-shell a:hover {
+  transform: translateY(-2px);
+}
+.eyebrow-dot {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+.stat {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.stat:hover {
+  background: var(--tint);
+  transform: translateY(-3px);
+}
+.stat b {
+  transition: color 0.2s ease;
+}
+.stat:hover b {
+  color: var(--accent-deep);
+}
+.portrait {
+  transition:
+    filter 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.about-grid .surface {
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.about-grid .surface:hover {
+  border-color: var(--accent);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.about-grid .surface:hover .portrait {
+  filter: grayscale(0);
+  transform: scale(1.035);
+}
+.info-list div {
+  transition:
+    padding 0.2s ease,
+    background 0.2s ease;
+}
+.info-list div:hover {
+  padding-left: 0.65rem;
+  background: var(--tint);
+}
+.skill-card {
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 22px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.skill-card svg {
+  transition: transform 0.25s ease;
+}
+.skill-card:hover svg {
+  transform: rotate(-8deg) scale(1.12);
+}
+.chip {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.chip:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.filter-button {
+  position: relative;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.filter-button:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+.project-card {
+  overflow: hidden;
+  box-shadow: 0 0 0 transparent;
+}
+.project-card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    125deg,
+    transparent 30%,
+    var(--tint),
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.55s ease;
+}
+.project-card:hover:after {
+  transform: translateX(110%);
+}
+.project-card:hover {
+  box-shadow: 0 16px 30px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.text-link {
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.text-link:hover {
+  transform: translateX(3px);
+}
+.text-link svg {
+  transition: transform 0.2s ease;
+}
+.text-link:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+.timeline-item {
+  transition: transform 0.25s ease;
+}
+.timeline-item:hover {
+  transform: translateX(7px);
+}
+.timeline-item:before {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.timeline-item:hover:before {
+  transform: scale(1.3);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 0 0 8px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.cert-card {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.cert-card:hover {
+  transform: translateY(-5px);
+  background: var(--tint);
+  box-shadow: 0 14px 24px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.contact-panel {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.contact-panel:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--accent) 11%, transparent);
+}
+.contact-panel input,
+.contact-panel textarea {
+  transition:
+    border-color 0.2s ease,
+    padding 0.2s ease,
+    background 0.2s ease;
+}
+.contact-panel input:focus,
+.contact-panel textarea:focus {
+  padding-left: 0.45rem;
+  background: var(--tint);
+}
+.contact-email {
+  align-self: flex-start;
+}
+.copy-hint {
+  opacity: 0;
+  color: var(--accent-deep);
+  font:
+    500 0.75rem/1 "JetBrains Mono",
+    monospace;
+  transition: opacity 0.2s ease;
+}
+.contact-email:hover .copy-hint,
+.contact-email:focus-visible .copy-hint {
+  opacity: 1;
+}
+.form-status {
+  margin: 0;
+  font-size: 0.875rem;
+  animation: status-in 0.25s ease-out;
+}
+.form-status.success {
+  color: var(--accent-deep);
+}
+.form-status.error {
+  color: var(--ink);
+  font-weight: 600;
+}
+.btn-primary:disabled {
+  background: var(--accent-deep);
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+@keyframes status-pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+}
+@keyframes status-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body,
+  a,
+  button,
+  input,
+  textarea {
+    cursor: auto;
+  }
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+  .eyebrow-dot {
+    animation: none;
+  }
+  .btn-primary:before,
+  .btn-secondary:before,
+  .project-card:after {
+    display: none;
+  }
+}

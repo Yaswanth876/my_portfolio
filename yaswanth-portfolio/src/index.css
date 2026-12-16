@@ -1,13 +1,13 @@
 @import "tailwindcss";
 :root {
-  --bg: #f7fafc;
-  --surface: #fff;
-  --ink: #102033;
-  --muted: #627084;
-  --line: #dce5ee;
-  --accent: #0ea5e9;
-  --accent-deep: #0369a1;
-  --nav: rgba(247, 250, 252, 0.82);
+  --bg: #f6f9fc;
+  --surface: #ffffff;
+  --ink: #10253f;
+  --muted: #455972;
+  --line: #d3e0eb;
+  --accent: #006d82;
+  --accent-deep: #005468;
+  --tint: #def4f8;
 }
 * {
   box-sizing: border-box;
@@ -18,6 +18,8 @@ html {
 }
 body {
   margin: 0;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  line-height: 1.6;
   font-family: "Inter", sans-serif;
   background: var(--bg);
   color: var(--ink);
@@ -46,7 +48,7 @@ a {
   font: inherit;
 }
 ::selection {
-  background: rgba(14, 165, 233, 0.22);
+  background: var(--tint);
 }
 .site-shell {
   position: relative;
@@ -64,7 +66,7 @@ a {
 .section-label {
   color: var(--accent-deep);
   font:
-    500 0.72rem/1 "JetBrains Mono",
+    500 0.75rem/1 "JetBrains Mono",
     monospace;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -89,7 +91,7 @@ a {
   font-family: "JetBrains Mono", monospace;
 }
 .nav-shell {
-  background: var(--nav);
+  background: var(--bg);
   border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   backdrop-filter: blur(16px);
 }
@@ -115,7 +117,7 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #22c55e;
+  background: var(--accent);
   box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.11);
 }
 .btn-primary,
@@ -135,7 +137,7 @@ a {
 }
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--surface);
   border: 1px solid var(--accent);
 }
 .btn-secondary {
@@ -158,8 +160,8 @@ a {
   max-width: 760px;
   font-size: clamp(3rem, 7vw, 6.6rem);
   font-weight: 700;
-  letter-spacing: -0.075em;
-  line-height: 0.98;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
   margin: 1.35rem 0;
 }
 .hero-title span {
@@ -195,7 +197,7 @@ a {
 }
 .stat span {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 .about-grid {
   display: grid;
@@ -249,7 +251,7 @@ a {
   margin: 0 0.35rem 0.4rem 0;
   color: var(--muted);
   font:
-    500 0.68rem/1.4 "JetBrains Mono",
+    500 0.75rem/1.4 "JetBrains Mono",
     monospace;
 }
 .chip:after {
@@ -438,4 +440,15 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+h3 {
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
 }

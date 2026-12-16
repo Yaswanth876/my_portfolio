@@ -36,7 +36,7 @@ export default function Navbar() {
           className="text-left font-semibold tracking-[-.05em] text-[var(--ink)]"
         >
           Yaswanth<span className="text-[var(--accent)]">.v</span>
-          <small className="mono ml-2 text-[.55rem] tracking-normal text-[var(--muted)]">
+          <small className="mono ml-2 text-xs tracking-normal text-[var(--muted)]">
             PORTFOLIO
           </small>
         </button>
