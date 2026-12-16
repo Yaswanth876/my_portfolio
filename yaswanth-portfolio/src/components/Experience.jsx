@@ -1,4 +1,3 @@
-import { motion as Motion } from 'framer-motion'
 const items = [
   [
     '36-Hour PromptWar Hackathon',
@@ -58,15 +57,8 @@ export default function Experience() {
         </p>
       </div>
       <div className="timeline">
-        {items.map(([title, subtitle, org, date, points], i) => (
-          <Motion.article
-            initial={{ opacity: 0, x: -10 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.07 }}
-            className="timeline-item"
-            key={title}
-          >
+        {items.map(([title, subtitle, org, date, points]) => (
+          <article className="timeline-item" key={title}>
             <span className="section-label">{date}</span>
             <h3>{title}</h3>
             <p className="mb-1 font-medium text-[var(--ink)]">{subtitle}</p>
@@ -76,7 +68,7 @@ export default function Experience() {
                 <li key={point}>{point}</li>
               ))}
             </ul>
-          </Motion.article>
+          </article>
         ))}
       </div>
     </section>

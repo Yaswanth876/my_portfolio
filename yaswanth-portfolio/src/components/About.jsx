@@ -1,22 +1,18 @@
-import { motion as Motion } from 'framer-motion'
 export default function About() {
   return (
     <section id="about" className="section page-container">
       <div className="about-grid">
-        <Motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="surface p-2"
-        >
-          <img src="/profile.webp" alt="Yaswanth" className="portrait" />
-        </Motion.div>
-        <Motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-        >
+        <div className="surface p-2">
+          <img
+            src="/profile.webp"
+            width="1024"
+            height="1092"
+            loading="lazy"
+            alt="Yaswanth"
+            className="portrait"
+          />
+        </div>
+        <div>
           <p className="section-label">02 / About</p>
           <h2 className="section-title">
             Curious by nature.
@@ -50,7 +46,7 @@ export default function About() {
               <b>Software developer &amp; AI engineer</b>
             </div>
           </div>
-        </Motion.div>
+        </div>
       </div>
     </section>
   )

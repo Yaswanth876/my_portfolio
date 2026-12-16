@@ -1,4 +1,3 @@
-import { motion as Motion } from 'framer-motion'
 import {
   ArrowDownRight,
   Github,
@@ -7,16 +6,11 @@ import {
   MessageCircle,
 } from 'lucide-react'
 export default function Hero() {
-  const go = (id) =>
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  const go = (id) => document.getElementById(id)?.scrollIntoView()
   return (
     <section id="home" className="page-container">
       <div className="hero-grid">
-        <Motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+        <div>
           <div className="section-label flex items-center gap-2">
             <i className="eyebrow-dot" />
             Available for opportunities
@@ -75,13 +69,8 @@ export default function Hero() {
               <MessageCircle size={15} /> Reddit
             </a>
           </div>
-        </Motion.div>
-        <Motion.aside
-          initial={{ opacity: 0, x: 16 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.12 }}
-          className="hero-rail"
-        >
+        </div>
+        <aside className="hero-rail">
           <strong className="mono text-xs">01 / INTRODUCTION</strong>
           <p>
             Interested in the intersection of reliable engineering,
@@ -105,7 +94,7 @@ export default function Hero() {
               <span>internship</span>
             </div>
           </div>
-        </Motion.aside>
+        </aside>
       </div>
     </section>
   )

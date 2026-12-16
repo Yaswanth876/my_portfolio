@@ -140,23 +140,7 @@ button {
   overflow: hidden;
   box-shadow: 0 0 0 transparent;
 }
-.project-card:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    125deg,
-    transparent 30%,
-    var(--tint),
-    transparent 70%
-  );
-  transform: translateX(-110%);
-  transition: transform 0.55s ease;
-}
-.project-card:hover:after {
-  transform: translateX(110%);
-}
+
 .project-card:hover {
   box-shadow: 0 16px 30px color-mix(in srgb, var(--ink) 10%, transparent);
 }
@@ -274,10 +258,5 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .eyebrow-dot {
     animation: none;
-  }
-  .btn-primary:before,
-  .btn-secondary:before,
-  .project-card:after {
-    display: none;
   }
 }

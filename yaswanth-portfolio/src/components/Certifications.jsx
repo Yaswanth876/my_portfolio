@@ -1,4 +1,3 @@
-import { motion as Motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 const certifications = [
   [
@@ -34,15 +33,8 @@ export default function Certifications() {
         <h2 className="section-title">Continually sharpening the craft.</h2>
       </div>
       <div className="cert-grid">
-        {certifications.map(([title, issuer, year, link], i) => (
-          <Motion.article
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.06 }}
-            key={title}
-            className="cert-card"
-          >
+        {certifications.map(([title, issuer, year, link]) => (
+          <article key={title} className="cert-card">
             <p className="section-label">{year}</p>
             <h3 className="mt-5 text-base leading-snug font-semibold tracking-[-.025em]">
               {title}
@@ -56,7 +48,7 @@ export default function Certifications() {
             >
               Certificate <ArrowUpRight size={14} />
             </a>
-          </Motion.article>
+          </article>
         ))}
       </div>
     </section>

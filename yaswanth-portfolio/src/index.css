@@ -21,21 +21,20 @@ body {
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
   line-height: 1.6;
   font-family: 'Inter', sans-serif;
-  background: var(--bg);
+  background: linear-gradient(var(--tint), transparent 34rem) var(--bg);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
 }
-body:before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.38;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(to bottom, black, transparent 68%);
+@media screen and (prefers-reduced-motion: no-preference) {
+  .section {
+    transition:
+      opacity 0.38s ease,
+      transform 0.38s ease;
+  }
+  .section.pending:not(:focus-within):not(:target) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 h1,
 h2,

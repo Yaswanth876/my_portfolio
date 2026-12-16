@@ -1,7 +1,6 @@
 import { Github, Linkedin, ArrowUp } from 'lucide-react'
 export default function Footer() {
-  const top = () =>
-    document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })
+  const top = () => document.getElementById('home')?.scrollIntoView()
   return (
     <footer className="border-t border-[var(--line)]">
       <div className="page-container flex flex-col gap-5 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">

@@ -1,4 +1,3 @@
-import { motion as Motion } from 'framer-motion'
 import {
   Code2,
   Database,
@@ -30,25 +29,9 @@ export default function Skills() {
           product.
         </p>
       </div>
-      <Motion.div
-        initial="hidden"
-        whileInView="shown"
-        viewport={{ once: true }}
-        variants={{
-          hidden: {},
-          shown: { transition: { staggerChildren: 0.06 } },
-        }}
-        className="skill-grid"
-      >
+      <div className="skill-grid">
         {groups.map(([title, items, Icon]) => (
-          <Motion.article
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              shown: { opacity: 1, y: 0 },
-            }}
-            key={title}
-            className="skill-card"
-          >
+          <article key={title} className="skill-card">
             <Icon size={19} className="text-[var(--accent)]" />
             <h3>{title}</h3>
             <div>
@@ -58,9 +41,9 @@ export default function Skills() {
                 </span>
               ))}
             </div>
-          </Motion.article>
+          </article>
         ))}
-      </Motion.div>
+      </div>
     </section>
   )
 }

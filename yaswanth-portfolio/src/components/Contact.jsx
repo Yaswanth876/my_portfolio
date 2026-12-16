@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
+
 import { ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react'
 
 const SERVICE_ID = 'YOUR_SERVICE_ID',
@@ -22,8 +22,12 @@ export default function Contact() {
   const submit = (e) => {
     e.preventDefault()
     setStatus('sending')
-    emailjs
-      .sendForm(SERVICE_ID, TEMPLATE_ID, ref.current, { publicKey: PUBLIC_KEY })
+    import('@emailjs/browser')
+      .then(({ default: emailjs }) =>
+        emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, ref.current, {
+          publicKey: PUBLIC_KEY,
+        }),
+      )
       .then(() => {
         setStatus('sent')
         ref.current.reset()

@@ -25,7 +25,7 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
   const go = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView()
     setOpen(false)
   }
   return (

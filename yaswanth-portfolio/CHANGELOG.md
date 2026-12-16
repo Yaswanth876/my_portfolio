@@ -19,3 +19,9 @@ Minimum 0.75rem. Inter 400 to 700 and JetBrains Mono 400/500 use swap and precon
 ## Phase 3 - Cleanup
 
 Removed obsolete routes, UI helpers, cursor, progress bar and unused imports. Grep confirmed no remaining consumers of removed packages. The empty parent lockfile was already absent when staged. Regenerated the nested app lockfile. Fragment navigation needs no Vercel rewrite. JSX components follow uppercase naming, with no motion-specific lint exemptions. Used cached Prettier without adding dependencies.
+
+## Phase 4 - Performance
+
+Vite production JS in kB (gzip in parentheses), measured at the phase boundaries. Before: 347.37 (112.02). After: main 22.97 (7.53), React 184.03 (57.62), icons 12.95 (5.28). Initial total 219.95 (70.43), plus EmailJS on demand 3.58 (1.48). CSS fell from 21.59 to 20.60 kB.
+
+Removed Framer Motion in favor of a single reveal observer and CSS. Navigation follows the CSS reduced-motion preference. Only the below-fold WebP portrait requires loading, so it uses lazy loading and intrinsic dimensions. No above-fold image exists. Disabled production source maps.
