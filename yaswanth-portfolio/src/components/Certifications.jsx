@@ -27,10 +27,16 @@ const certifications = [
 ]
 export default function Certifications() {
   return (
-    <section id="certifications" className="section page-container">
+    <section
+      aria-labelledby="certifications-title"
+      id="certifications"
+      className="section page-container"
+    >
       <div className="mb-10">
         <p className="section-label">06 / Credentials</p>
-        <h2 className="section-title">Continually sharpening the craft.</h2>
+        <h2 id="certifications-title" className="section-title">
+          Continually sharpening the craft.
+        </h2>
       </div>
       <div className="cert-grid">
         {certifications.map(([title, issuer, year, link]) => (

@@ -40,7 +40,7 @@ export default function Navbar() {
             PORTFOLIO
           </small>
         </button>
-        <nav className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 lg:flex">
           {links.map((link) => (
             <button
               key={link}
@@ -98,7 +98,10 @@ export default function Navbar() {
         </div>
       </div>
       {open && (
-        <nav className="page-container border-t border-[var(--line)] py-4 lg:hidden">
+        <nav
+          aria-label="Main"
+          className="page-container border-t border-[var(--line)] py-4 lg:hidden"
+        >
           {links.map((link) => (
             <button
               key={link}

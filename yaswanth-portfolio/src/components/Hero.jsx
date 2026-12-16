@@ -8,14 +8,14 @@ import {
 export default function Hero() {
   const go = (id) => document.getElementById(id)?.scrollIntoView()
   return (
-    <section id="home" className="page-container">
+    <section aria-labelledby="home-title" id="home" className="page-container">
       <div className="hero-grid">
         <div>
           <div className="section-label flex items-center gap-2">
             <i className="eyebrow-dot" />
             Available for opportunities
           </div>
-          <h1 className="hero-title">
+          <h1 id="home-title" className="hero-title">
             Building useful software with <span>intelligence</span> at its core.
           </h1>
           <p className="section-copy text-base">

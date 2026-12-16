@@ -7,10 +7,16 @@ export default function Projects() {
   const shown =
     filter === 'All' ? projects : projects.filter((p) => p.category === filter)
   return (
-    <section id="projects" className="section page-container">
+    <section
+      aria-labelledby="projects-title"
+      id="projects"
+      className="section page-container"
+    >
       <div className="mb-8">
         <p className="section-label">04 / Selected Work</p>
-        <h2 className="section-title">Ideas made tangible.</h2>
+        <h2 id="projects-title" className="section-title">
+          Ideas made tangible.
+        </h2>
         <p className="section-copy">
           A selection of AI/ML and full-stack work grounded in real problems and
           practical implementation.

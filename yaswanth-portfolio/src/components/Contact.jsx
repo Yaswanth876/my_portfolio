@@ -35,11 +35,17 @@ export default function Contact() {
       .catch(() => setStatus('error'))
   }
   return (
-    <section id="contact" className="section page-container">
+    <section
+      aria-labelledby="contact-title"
+      id="contact"
+      className="section page-container"
+    >
       <div className="contact-panel">
         <div>
           <p className="section-label">07 / Contact</p>
-          <h2 className="section-title">Let’s build something thoughtful.</h2>
+          <h2 id="contact-title" className="section-title">
+            Let’s build something thoughtful.
+          </h2>
           <p className="section-copy">
             I’m open to internships, full-time roles, freelance projects, and
             conversations around interesting software problems.

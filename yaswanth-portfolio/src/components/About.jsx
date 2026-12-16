@@ -1,6 +1,10 @@
 export default function About() {
   return (
-    <section id="about" className="section page-container">
+    <section
+      aria-labelledby="about-title"
+      id="about"
+      className="section page-container"
+    >
       <div className="about-grid">
         <div className="surface p-2">
           <img
@@ -8,13 +12,13 @@ export default function About() {
             width="1024"
             height="1092"
             loading="lazy"
-            alt="Yaswanth"
+            alt="Portrait of Yaswanth V"
             className="portrait"
           />
         </div>
         <div>
           <p className="section-label">02 / About</p>
-          <h2 className="section-title">
+          <h2 id="about-title" className="section-title">
             Curious by nature.
             <br />
             Practical by design.

@@ -47,10 +47,16 @@ const items = [
 ]
 export default function Experience() {
   return (
-    <section id="experience" className="section page-container">
+    <section
+      aria-labelledby="experience-title"
+      id="experience"
+      className="section page-container"
+    >
       <div className="mb-12">
         <p className="section-label">05 / Journey</p>
-        <h2 className="section-title">Learning in the real world.</h2>
+        <h2 id="experience-title" className="section-title">
+          Learning in the real world.
+        </h2>
         <p className="section-copy">
           Experience shaped by a software development internship and competitive
           hackathons.

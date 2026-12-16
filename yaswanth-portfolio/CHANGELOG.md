@@ -22,6 +22,10 @@ Removed obsolete routes, UI helpers, cursor, progress bar and unused imports. Gr
 
 ## Phase 4 - Performance
 
-Vite production JS in kB (gzip in parentheses), measured at the phase boundaries. Before: 347.37 (112.02). After: main 22.97 (7.53), React 184.03 (57.62), icons 12.95 (5.28). Initial total 219.95 (70.43), plus EmailJS on demand 3.58 (1.48). CSS fell from 21.59 to 20.60 kB.
+Vite production JS in kB (gzip in parentheses), measured at the phase boundaries. Before: 347.37 (112.02). After: main 22.97 (7.53), React 184.03 (57.62), icons 12.95 (5.28). Initial total 219.95 (70.43), plus EmailJS on demand 3.58 (1.48). CSS fell from 21.59 to 20.59 kB.
 
 Removed Framer Motion in favor of a single reveal observer and CSS. Navigation follows the CSS reduced-motion preference. Only the below-fold WebP portrait requires loading, so it uses lazy loading and intrinsic dimensions. No above-fold image exists. Disabled production source maps.
+
+## Phase 5 - Search and sharing
+
+Used the supplied production origin throughout, existing social profiles and the requested role labels. The requested alumniOf field names the school, with current student status in the copy. Browser chrome metadata is independent of the removed color switch. Added a typographic social placeholder and manifest icons. Verified one h1 and labelled sections.

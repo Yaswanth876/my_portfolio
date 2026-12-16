@@ -20,10 +20,16 @@ const groups = [
 ]
 export default function Skills() {
   return (
-    <section id="skills" className="section page-container">
+    <section
+      aria-labelledby="skills-title"
+      id="skills"
+      className="section page-container"
+    >
       <div className="mb-10">
         <p className="section-label">03 / Capabilities</p>
-        <h2 className="section-title">A focused technical toolkit.</h2>
+        <h2 id="skills-title" className="section-title">
+          A focused technical toolkit.
+        </h2>
         <p className="section-copy">
           The languages and tools I use to move from an idea to a reliable
           product.
