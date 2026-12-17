@@ -13,6 +13,7 @@ export default function About() {
             width="1024"
             height="1092"
             loading="lazy"
+            decoding="async"
             alt="Portrait of Yaswanth V"
             className="portrait"
           />

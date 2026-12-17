@@ -1,5 +1,7 @@
+import ProfileLinks from './ProfileLinks'
 import { useEffect, useRef, useState } from 'react'
-import { Github, Linkedin, Menu, X, Code2, MessageCircle } from 'lucide-react'
+import { Menu, Moon, Sun, X } from 'lucide-react'
+import ScrollProgress from './ScrollProgress'
 const links = [
   'About',
   'Skills',
@@ -12,28 +14,50 @@ const toId = (label) => label.toLowerCase()
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    setDark(!dark)
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      // The theme still works when browser storage is disabled.
+    }
+  }
   const toggle = useRef(null)
   useEffect(() => {
     const sections = [...document.querySelectorAll('main section')]
+    let current = 'home'
+    let boundary
+    let observer
     function update() {
-      const atEnd =
-        window.scrollY + window.innerHeight >=
-        document.documentElement.scrollHeight - 1
-      const current = atEnd
-        ? sections.at(-1)
-        : sections.findLast(
-            (section) =>
-              section.getBoundingClientRect().top <=
-              Math.max(90, window.innerHeight * 0.35),
-          )
-      setActive(current?.id ?? 'home')
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1
+      const section = atEnd ? sections.at(-1) : sections.findLast(
+        (item) => item.getBoundingClientRect().top <= boundary,
+      )
+      const next = section?.id ?? 'home'
+      if (current !== next) {
+        current = next
+        setActive(next)
+      }
     }
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    function observe() {
+      observer?.disconnect()
+      boundary = Math.floor(window.innerHeight * 0.35)
+      const offset = window.innerHeight - boundary
+      observer = new IntersectionObserver(update, { rootMargin: '0px 0px -' + offset + 'px 0px' })
+      sections.forEach((section) => observer.observe(section))
+      update()
+    }
+    const end = new IntersectionObserver(update, { threshold: 1 })
+    end.observe(document.querySelector('footer'))
+    observe()
+    window.addEventListener('resize', observe)
     return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      observer.disconnect()
+      end.disconnect()
+      window.removeEventListener('resize', observe)
     }
   }, [])
   useEffect(() => {
@@ -50,8 +74,14 @@ export default function Navbar() {
   function go(id) {
     setOpen(false)
     const section = document.getElementById(id)
+    // Measure skipped sections before computing the scroll destination.
+    const main = section.closest('main')
+    main.classList.add('measuring')
     section.focus({ preventScroll: true })
     section.scrollIntoView()
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => main.classList.remove('measuring'))
+    })
   }
   const current = (id) => (active === id ? 'location' : undefined)
   return (
@@ -85,42 +115,17 @@ export default function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-1">
-          <a
-            aria-label="GitHub"
-            className="hidden text-[var(--muted)] hover:text-[var(--accent)] sm:block"
-            href="https://github.com/yaswanth876"
-            target="_blank"
-            rel="noreferrer"
+          <div className="hidden sm:flex">
+            <ProfileLinks />
+          </div>
+          <button
+            className="grid place-items-center"
+            aria-label="Dark theme"
+            aria-pressed={dark}
+            onClick={toggleTheme}
           >
-            <Github size={17} />
-          </a>
-          <a
-            aria-label="LinkedIn"
-            className="hidden text-[var(--muted)] hover:text-[var(--accent)] sm:block"
-            href="https://linkedin.com/in/yaswanthv876"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Linkedin size={17} />
-          </a>
-          <a
-            aria-label="LeetCode"
-            className="hidden text-[var(--muted)] hover:text-[var(--accent)] xl:block"
-            href="https://leetcode.com/u/vsyaswanth008/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Code2 size={17} />
-          </a>
-          <a
-            aria-label="Reddit"
-            className="hidden text-[var(--muted)] hover:text-[var(--accent)] xl:block"
-            href="https://www.reddit.com/user/ProfessionalEbb5619/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={17} />
-          </a>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
           <button
             ref={toggle}
             aria-expanded={open}
@@ -150,6 +155,7 @@ export default function Navbar() {
           </button>
         ))}
       </nav>
+      <ScrollProgress />
     </header>
   )
 }

@@ -1,4 +1,4 @@
-import { experience } from '../data/background'
+import { hackathons, internships } from '../data/experience'
 export default function Experience() {
   return (
     <section
@@ -10,30 +10,36 @@ export default function Experience() {
       <div className="mb-12">
         <p className="section-label">05 / Journey</p>
         <h2 id="experience-title" className="section-title">
-          Internship and hackathons
+          Experience
         </h2>
       </div>
+      <h3 className="mb-6 text-xl">Internships</h3>
       <div className="timeline">
-        {experience.map(
-          ({ title, subtitle, org, date, points, certificate }) => (
-            <article className="timeline-item" key={title}>
-              <span className="section-label">{date}</span>
-              <h3>{title}</h3>
-              <p className="mb-1 font-medium text-[var(--ink)]">{subtitle}</p>
-              <p className="mono text-xs mb-3">{org}</p>
-              <ul className="m-0 list-disc pl-4">
-                {points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
+        {internships.map(({ title, subtitle, org, date, points, certificateId }) => (
+          <article className="timeline-item" key={org}>
+            <span className="section-label">{date}</span>
+            <h4>{title}</h4>
+            <p>{org} · {subtitle}</p>
+            {points && (
+              <ul className="my-3 list-disc pl-4">
+                {points.map((point) => <li key={point}>{point}</li>)}
               </ul>
-              {certificate?.url.startsWith('https://') && (
-                <a className="text-link" href={certificate.url}>
-                  Certificate {certificate.id}
-                </a>
-              )}
-            </article>
-          ),
-        )}
+            )}
+            {certificateId && <p className="mono">Certificate ID {certificateId}</p>}
+          </article>
+        ))}
+      </div>
+      <h3 className="mt-10 mb-6 text-xl">Hackathons</h3>
+      <div className="hackathon-grid">
+        {hackathons.map(({ title, date, subtitle, org, points }) => (
+          <article key={title} className="surface p-5">
+            <span className="section-label">{date}</span>
+            <h4>{title}</h4>
+            {subtitle && <p>{subtitle}</p>}
+            {org && <p className="mt-2 mono text-xs">{org}</p>}
+            {points?.map((point) => <p className="mt-3" key={point}>{point}</p>)}
+          </article>
+        ))}
       </div>
     </section>
   )

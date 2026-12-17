@@ -1,24 +1,17 @@
+import ProfileLinks from './ProfileLinks'
 import { projects } from '../data/projects'
-import { certifications, experience } from '../data/background'
-import {
-  ArrowDownRight,
-  Github,
-  Linkedin,
-  Code2,
-  MessageCircle,
-} from 'lucide-react'
+import { certifications } from '../data/certifications'
+import { internships, hackathons } from '../data/experience'
+import { resume } from '../data/socials'
+import { ArrowDownRight } from 'lucide-react'
+
 const stats = [
-  [projects.length, 'featured projects'],
+  [projects.length, 'projects'],
   [certifications.length, 'certifications'],
-  [experience.filter((e) => e.kind === 'hackathon').length, 'hackathons'],
-  [experience.filter((e) => e.kind === 'internship').length, 'internship'],
+  [hackathons.length, 'hackathons'],
+  [internships.length, 'internships'],
 ]
-/*
-Alternative headlines
-1. I build tools that explain AI alerts.
-2. I bring AI agents to the desktop.
-3. I turn predictions into readable alerts.
-*/
+
 export default function Hero() {
   return (
     <section
@@ -39,54 +32,19 @@ export default function Hero() {
             <span>AI decisions.</span>
           </h1>
           <p className="section-copy text-base">
-            I&rsquo;m Yaswanth V. My capstone explains intrusion alerts, and my
-            desktop app launches AI agents from a command bar.
+            I’m Yaswanth V. I build web applications and AI tools, from a
+            platform for campus events to a text sentiment analyzer.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a className="btn-primary" href="#projects">
               Explore selected work <ArrowDownRight size={16} />
             </a>
-            <a
-              className="btn-secondary"
-              href="/Yaswanth_Resume.pdf"
-              download="Yaswanth_Resume.pdf"
-            >
-              Download resume
+            <a className="btn-secondary" href={resume} download>
+              Download résumé
             </a>
           </div>
           <div className="mt-8 flex flex-wrap gap-5">
-            <a
-              className="text-link"
-              href="https://github.com/yaswanth876"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={15} /> GitHub
-            </a>
-            <a
-              className="text-link"
-              href="https://linkedin.com/in/yaswanthv876"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Linkedin size={15} /> LinkedIn
-            </a>
-            <a
-              className="text-link"
-              href="https://leetcode.com/u/vsyaswanth008/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Code2 size={15} /> LeetCode
-            </a>
-            <a
-              className="text-link"
-              href="https://www.reddit.com/user/ProfessionalEbb5619/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <MessageCircle size={15} /> Reddit
-            </a>
+            <ProfileLinks showNames />
           </div>
         </div>
         <aside className="hero-rail">

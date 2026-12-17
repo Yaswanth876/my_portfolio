@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Github, ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/projects'
+import { github } from '../data/socials'
+
 const filters = ['All', ...new Set(projects.map((p) => p.category))]
 export default function Projects() {
   const [filter, setFilter] = useState('All')
@@ -32,66 +34,55 @@ export default function Projects() {
         ))}
       </div>
       <div key={filter} className="project-grid">
-        {shown.map((p) => {
-          const source = /^https:\/\/github\.com\/[^/]+\/[^/]+/.test(p.github)
-          const live =
-            p.live.startsWith('https://') &&
-            !['github.com', 'example.com'].includes(new URL(p.live).hostname)
-          return (
-            <article key={p.id} className="project-card surface">
-              <div className="flex items-center justify-between">
-                <span className="section-label">{p.category}</span>
-                <span className="mono text-xs text-[var(--muted)]">
-                  0{p.id}
+        {shown.map((p) => (
+          <article key={p.title} className="project-card surface">
+            <div className="flex items-center justify-between">
+              <span className="section-label">{p.category}</span>
+              <span className="mono text-xs text-[var(--muted)]">
+                {p.status || p.host}
+              </span>
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <div className="my-4">
+              {p.tech.map((t) => (
+                <span className="chip" key={t}>
+                  {t}
                 </span>
+              ))}
+            </div>
+            {(p.github || p.live) && (
+              <div className="project-footer">
+                {p.github && (
+                  <a
+                    className="text-link"
+                    aria-label={'Source for ' + p.title}
+                    href={p.github}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Github size={14} /> Source
+                  </a>
+                )}
+                {p.live && (
+                  <a
+                    className="text-link"
+                    aria-label={'Live demo of ' + p.title}
+                    href={p.live}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Live demo <ArrowUpRight size={14} />
+                  </a>
+                )}
               </div>
-              <h3>{p.title}</h3>
-              <p>
-                {p.problem} {p.solution}
-              </p>
-              <p className="mt-3">
-                <strong>Design choice</strong> &middot; {p.decision}
-              </p>
-              {!p.impact.startsWith('[TODO:') && <p>{p.impact}</p>}
-              <div className="mt-4">
-                {p.tech.map((t) => (
-                  <span className="chip" key={t}>
-                    {t}
-                  </span>
-                ))}
-              </div>
-              {(source || live) && (
-                <div className="project-footer">
-                  {source && (
-                    <a
-                      className="text-link"
-                      aria-label={'Source for ' + p.title}
-                      href={p.github}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      <Github size={14} /> Source
-                    </a>
-                  )}
-                  {live && (
-                    <a
-                      className="text-link"
-                      href={p.live}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Live demo <ArrowUpRight size={14} />
-                    </a>
-                  )}
-                </div>
-              )}
-            </article>
-          )
-        })}
+            )}
+          </article>
+        ))}
       </div>
       <a
         className="text-link mt-6"
-        href="https://github.com/yaswanth876?tab=repositories"
+        href={github + '?tab=repositories'}
       >
         More on GitHub <ArrowUpRight size={16} />
       </a>

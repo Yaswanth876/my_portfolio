@@ -12,20 +12,20 @@ export default function useReveal() {
     const observer = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) {
-          target.classList.remove('pending')
+          target.classList.add('is-visible')
           observer.unobserve(target)
         }
       }
     })
     sections.forEach((section) => {
       if (section.getBoundingClientRect().top >= window.innerHeight) {
-        section.classList.add('pending')
+        section.classList.add('reveal')
         observer.observe(section)
       }
     })
     return () => {
       observer.disconnect()
-      sections.forEach((section) => section.classList.remove('pending'))
+      sections.forEach((section) => section.classList.remove('reveal', 'is-visible'))
     }
   }, [])
   return main

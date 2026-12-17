@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+      try {
+        const theme = localStorage.getItem('theme')
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light'
+      } catch {}
+    </script>
     <title>Yaswanth V | AI/ML Engineer & Full Stack Developer</title>
     <meta
       name="description"
@@ -63,11 +69,7 @@
         "name": "Yaswanth V",
         "jobTitle": ["AI/ML Engineer", "Full Stack Developer"],
         "url": "https://yaswanthv.vercel.app",
-        "sameAs": [
-          "https://github.com/yaswanth876",
-          "https://linkedin.com/in/yaswanthv876",
-          "https://leetcode.com/u/vsyaswanth008/"
-        ],
+        "sameAs": [ "PROFILE_URLS" ],
         "alumniOf": {
           "@type": "CollegeOrUniversity",
           "name": "Thiagarajar College of Engineering"
@@ -86,8 +88,8 @@
     <noscript
       >Yaswanth V studies Computer Science and Engineering (AI and ML) at
       Thiagarajar College of Engineering and builds applications with Python and
-      React. <a href="https://github.com/yaswanth876">View projects</a> or
-      <a href="mailto:vsyaswanth008@gmail.com">email Yaswanth</a>.</noscript
+      React. <a href="GITHUB_PROFILE">View projects</a> or
+      <a href="mailto:CONTACT_EMAIL">email Yaswanth</a>.</noscript
     >
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

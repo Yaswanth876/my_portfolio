@@ -29,8 +29,8 @@ export default function Skills() {
         </h2>
       </div>
       <div className="skill-grid">
-        {groups.map(([title, items, Icon]) => (
-          <article key={title} className="skill-card">
+        {groups.map(([title, items, Icon], index) => (
+          <article style={{ '--i': index }} key={title} className="skill-card">
             <Icon size={19} className="text-[var(--accent)]" />
             <h3>{title}</h3>
             <div>

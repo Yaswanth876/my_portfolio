@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
-import { certifications } from '../data/background'
+import { certifications } from '../data/certifications'
 export default function Certifications() {
   return (
     <section
@@ -15,14 +15,13 @@ export default function Certifications() {
         </h2>
       </div>
       <div className="cert-grid">
-        {certifications.map(([title, issuer, year, link]) => (
+        {certifications.map(({ title, issuer, year, link }) => (
           <article key={title} className="cert-card">
-            <p className="section-label">{year}</p>
+            <p className="section-label">{issuer}{year && ' · ' + year}</p>
             <h3 className="mt-5 text-base leading-snug font-semibold tracking-[-.025em]">
               {title}
             </h3>
-            <p className="mt-3 text-sm text-[var(--muted)]">{issuer}</p>
-            {link.startsWith('https://') && (
+            {link && (
               <a
                 href={link}
                 target="_blank"
