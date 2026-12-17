@@ -71,7 +71,7 @@ export const projects = [
     description: 'InspireMe displays a randomly selected quote.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: 'https://github.com/Yaswanth876/InspireMe',
-    live: 'https://inspire-me-hazel.vercel.app/',
+    live: 'https://inspire-mee.netlify.app/',
   },
   {
     title: 'Sethu-Store',
