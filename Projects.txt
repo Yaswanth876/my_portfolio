@@ -1,0 +1,12 @@
+TCE-Connect - department club event registration platform, deployed render+vercel, MERN
+TCE-COAS - course outcome attainment system, automation,deployed render+vercel, React+Supabase+FastAPI
+Grocery-pos-system - pos system, like billing, deployed render+vercel React+Flask+MySQL
+MultiVerse - Watch party, deployed render, cloudFlare + MERN 
+QR-Forge - QR code generator, deployed render, HTML+CSS+Flask
+FeelTrack - Text Sentiment analyser using pretrained model, hugging face, deployed render, HTML+CSS+Js+Flask
+InspireMe - random quote generator, deployed netlify, HTML+CSS+Js
+Sethu-store - Grocery store landing page, deployed vercel, React.js
+TCE-Cyclothon - Anti drug awareness cyclothon event landing page, deployed, Next.js
+RedStone - Student Timetable manager, deployed render+vercel, MERN
+RemindMe - Task remainder, React.js
+April - Desktop assistant
