@@ -9,7 +9,7 @@ export default function Certifications() {
       className="section page-container"
     >
       <div className="mb-10">
-        <p className="section-label">06 / Credentials</p>
+        <p className="section-label">07 / Credentials</p>
         <h2 id="certifications-title" className="section-title">
           Certifications
         </h2>

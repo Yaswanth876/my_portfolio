@@ -8,7 +8,7 @@ export default function Experience() {
       className="section page-container"
     >
       <div className="mb-12">
-        <p className="section-label">05 / Journey</p>
+        <p className="section-label">06 / Journey</p>
         <h2 id="experience-title" className="section-title">
           Experience
         </h2>

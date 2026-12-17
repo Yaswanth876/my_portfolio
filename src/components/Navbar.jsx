@@ -6,6 +6,7 @@ const links = [
   'About',
   'Skills',
   'Projects',
+  'GitHub',
   'Experience',
   'Certifications',
   'Contact',

@@ -5,6 +5,7 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import GitHub from './components/GitHub'
 import Experience from './components/Experience'
 import Certifications from './components/Certifications'
 import Contact from './components/Contact'
@@ -18,6 +19,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <GitHub />
         <Experience />
         <Certifications />
         <Contact />

@@ -4,6 +4,9 @@ export const email = 'vsyaswanth008@gmail.com'
 export const resume = '/Yaswanth_Resume.pdf'
 
 /** @typedef {{ name: string, href: string, handle: string, icon: import('lucide-react').LucideIcon }} Profile */
+export const githubUsername = 'Yaswanth876'
+export const github = 'https://github.com/' + githubUsername
+
 /** @type {Profile[]} */
 const social = [
   {
@@ -14,8 +17,8 @@ const social = [
   },
   {
     name: 'GitHub',
-    href: 'https://github.com/Yaswanth876',
-    handle: 'Yaswanth876',
+    href: github,
+    handle: githubUsername,
     icon: Github,
   },
   {
@@ -52,7 +55,6 @@ export const profileGroups = [
   { label: 'Social', profiles: social },
   { label: 'Coding profiles', profiles: coding },
 ]
-export const github = social.find((profile) => profile.name === 'GitHub').href
 export const featuredProfiles = [...social, ...coding].filter(({ name }) =>
   ['LinkedIn', 'GitHub', 'LeetCode'].includes(name),
 )

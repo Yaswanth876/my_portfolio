@@ -26,7 +26,7 @@ export default function Contact() {
       className="section page-container"
     >
       <div className="contact-panel surface">
-        <p className="section-label">07 / Contact</p>
+        <p className="section-label">08 / Contact</p>
         <h2 id="contact-title" className="section-title">Let’s connect</h2>
         <p className="section-copy">
           I’m open to internships, full-time roles and freelance projects.

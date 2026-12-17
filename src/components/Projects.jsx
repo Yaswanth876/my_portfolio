@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Github, ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/projects'
-import { github } from '../data/socials'
 
 const filters = ['All', ...new Set(projects.map((p) => p.category))]
 export default function Projects() {
@@ -80,12 +79,6 @@ export default function Projects() {
           </article>
         ))}
       </div>
-      <a
-        className="text-link mt-6"
-        href={github + '?tab=repositories'}
-      >
-        More on GitHub <ArrowUpRight size={16} />
-      </a>
     </section>
   )
 }
