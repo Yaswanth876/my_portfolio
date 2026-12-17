@@ -1,0 +1,26 @@
+
+name: Refresh GitHub Stats
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch GitHub profile
+        run: |
+          curl -s https://api.github.com/users/yaswanth876 \
+            -o github-stats.json
+
+      - name: Display fetched stats
+        run: cat github-stats.json
